@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dm3shjtgax0wn"]
+
+[ext_resource type="Script" uid="uid://ucmyvrpvf3xm" path="res://scripts/cube_root.gd" id="1_qr63h"]
+[ext_resource type="PackedScene" uid="uid://2orblepv8v1k" path="res://scenes/cubie.tscn" id="2_dl0cr"]
+[ext_resource type="FontFile" uid="uid://cctis74qaf21d" path="res://assets/ASSET_PACK_05/font.ttf" id="3_e3cx2"]
+[ext_resource type="Texture2D" uid="uid://breif3h5hnfb0" path="res://assets/ASSET_PACK_05/button.png" id="4_wir3c"]
+
+[sub_resource type="Theme" id="Theme_ru1ot"]
+default_font = ExtResource("3_e3cx2")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luu8h"]
+atlas = ExtResource("4_wir3c")
+region = Rect2(1, 1, 30, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3lrr7"]
+texture = SubResource("AtlasTexture_luu8h")
+texture_margin_left = 1.0
+texture_margin_top = 5.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[node name="CubeRoot" type="Node3D" unique_id=246528534 node_paths=PackedStringArray("text_timer", "scramble_button", "cube_container", "cube_root", "camera")]
+script = ExtResource("1_qr63h")
+text_timer = NodePath("CanvasLayer/TimerLabel")
+scramble_button = NodePath("CanvasLayer/ScrambleButton")
+cube_scene = ExtResource("2_dl0cr")
+cube_container = NodePath("CubeContainer")
+cube_root = NodePath("CubeContainer/CubeRoot")
+camera = NodePath("Camera3D")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1796947986]
+offset_right = 595.0
+offset_bottom = 446.0
+mouse_filter = 2
+color = Color(0.38431373, 0.7176471, 1, 0.5647059)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2057860953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="CubeContainer" type="Node3D" parent="." unique_id=1858723352]
+transform = Transform3D(0.70710677, -0.35355338, 0.6123724, 0, 0.8660254, 0.5, -0.70710677, -0.35355338, 0.6123724, 0, 0, 0)
+
+[node name="CubeRoot" type="Node3D" parent="CubeContainer" unique_id=965820596]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1674307261]
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=681212105]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 65.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("3_e3cx2")
+text = "00:00.00"
+
+[node name="ScrambleButton" type="Button" parent="CanvasLayer" unique_id=1988565858]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -116.0
+offset_top = -50.0
+offset_right = -3.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = SubResource("Theme_ru1ot")
+theme_override_fonts/font = ExtResource("3_e3cx2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_3lrr7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3lrr7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3lrr7")
+text = "Перемешать"
+
+[node name="PauseButton" type="Button" parent="CanvasLayer" unique_id=978568000]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -51.0
+offset_right = 74.0
+offset_bottom = -7.0
+grow_vertical = 0
+theme = SubResource("Theme_ru1ot")
+theme_override_fonts/font = ExtResource("3_e3cx2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_3lrr7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3lrr7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3lrr7")
+text = "Пауза"
+
+[connection signal="pressed" from="CanvasLayer/PauseButton" to="." method="_on_pause_button_pressed"]
